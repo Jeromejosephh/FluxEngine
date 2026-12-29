@@ -154,7 +154,7 @@ export default function TablesPage() {
   });
 
   const webhookUrl = webhook
-    ? `https://fluxengine-production.up.railway.app/webhooks/inbound/${webhook.token}`
+    ? `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"}/webhooks/inbound/${webhook.token}`
     : null;
 
   const [importMsg, setImportMsg] = useState("");
@@ -167,7 +167,7 @@ export default function TablesPage() {
     form.append("file", file);
     try {
       const res = await fetch(
-        `https://fluxengine-production.up.railway.app/api/tables/${selectedTable.id}/import`,
+        `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"}/api/tables/${selectedTable.id}/import`,
         { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form }
       );
       const data = await res.json();
