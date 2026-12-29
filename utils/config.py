@@ -30,6 +30,11 @@ class Settings(BaseSettings):
         "https://flux-engine.vercel.app",
     ]
 
+    # Demo mode: creates a shared demo account on startup (for public portfolio demos)
+    DEMO_MODE: bool = False
+    DEMO_EMAIL: str = "demo@fluxengine.dev"
+    DEMO_PASSWORD: str = ""
+
     # SendGrid settings
     SENDGRID_API_KEY: str = ""
     SENDGRID_FROM_EMAIL: str = "jeromejoseph311@gmail.com"

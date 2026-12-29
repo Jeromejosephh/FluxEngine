@@ -31,6 +31,18 @@ export default function LoginPage() {
       <div className="w-full max-w-sm bg-[#252526] border border-[#3e3e42] rounded-lg p-8">
         <h1 className="text-lg font-semibold text-[#d4d4d4] mb-1">FluxEngine</h1>
         <p className="text-sm text-[#858585] mb-6">Sign in to continue</p>
+        {process.env.NEXT_PUBLIC_DEMO_EMAIL && process.env.NEXT_PUBLIC_DEMO_PASSWORD && (
+          <button
+            type="button"
+            onClick={() => {
+              setEmail(process.env.NEXT_PUBLIC_DEMO_EMAIL ?? "");
+              setPassword(process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? "");
+            }}
+            className="w-full mb-4 border border-[#3e3e42] rounded py-2 text-xs text-[#d4d4d4] hover:border-[#007acc] transition-colors"
+          >
+            Use demo account ({process.env.NEXT_PUBLIC_DEMO_EMAIL})
+          </button>
+        )}
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <label className="text-xs text-[#858585] uppercase tracking-wide">Email</label>

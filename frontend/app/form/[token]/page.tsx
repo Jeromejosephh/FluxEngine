@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
-const BASE_URL = "https://fluxengine-production.up.railway.app";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 interface Column { name: string; type: string; nullable: boolean; }
 interface FormSchema { table_name: string; description: string; columns: Column[]; token: string; }

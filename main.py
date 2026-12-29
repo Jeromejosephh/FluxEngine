@@ -17,6 +17,7 @@ from services.scheduler_service import start_scheduler, stop_scheduler
 from utils.exceptions import FluxEngineException
 from utils.config import settings
 from utils.limiter import limiter
+from utils.demo import ensure_demo_user
 
 
 @asynccontextmanager
@@ -26,6 +27,9 @@ async def lifespan(app: FastAPI):
     db_service = DuckDBService()
     db_service.init_db()
     print("✓ Database initialized")
+
+    if ensure_demo_user():
+        print("✓ Demo user created")
 
     start_scheduler()
     print("✓ Scheduler started")
