@@ -9,7 +9,7 @@ const TITLE = "FluxEngine | Workflow automation";
 const DESCRIPTION = "Build multi-step data workflows and run them on a schedule.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://flux-engine.vercel.app"),
+  metadataBase: new URL("https://www.flux-engine.app"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/", siteName: "FluxEngine", type: "website" },

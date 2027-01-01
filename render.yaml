@@ -15,7 +15,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ALLOWED_ORIGINS
-        value: '["https://flux-engine.vercel.app"]'
+        value: '["https://www.flux-engine.app", "https://flux-engine.app", "https://flux-engine.vercel.app"]'
       - key: DATABASE_PATH
         value: ./data/fluxengine.db
       - key: DEMO_MODE

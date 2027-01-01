@@ -3,7 +3,7 @@
 A backend workflow automation engine for defining and executing multi-step data pipelines with scheduling, authentication, and embedded analytics.
 
 **Tech:** FastAPI, DuckDB, JWT, APScheduler, Next.js  
-**Live:** https://flux-engine.vercel.app  
+**Live:** https://flux-engine.app  
 **API Docs:** Run locally and visit http://localhost:8000/docs for interactive documentation
 
 ---
