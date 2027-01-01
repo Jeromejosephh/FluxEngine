@@ -1,0 +1,1 @@
+FluxEngine example workflow: get job applications, check their status, then send an email

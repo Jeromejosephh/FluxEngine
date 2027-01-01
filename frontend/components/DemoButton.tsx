@@ -9,10 +9,15 @@ const EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL;
 const PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD;
 const SLOW_AFTER_MS = 3000;
 
-const className =
-  "inline-flex min-h-11 items-center justify-center rounded bg-[#007acc] px-5 text-sm font-medium text-white transition-colors hover:bg-[#0069ac] disabled:opacity-60";
+const base =
+  "inline-flex min-h-12 items-center justify-center rounded px-6 font-medium transition-colors disabled:opacity-70";
+const colours = {
+  blue: { button: "bg-[#007acc] text-white hover:bg-[#0069ac]", message: "text-[#a6a6a6]" },
+  white: { button: "bg-white text-[#005a96] hover:bg-[#e6f2fa]", message: "text-white" },
+};
 
-export function DemoButton() {
+export function DemoButton({ colour = "blue" }: { colour?: keyof typeof colours }) {
+  const className = `${base} ${colours[colour].button}`;
   const router = useRouter();
   const [opening, setOpening] = useState(false);
   const [message, setMessage] = useState("");
@@ -56,7 +61,7 @@ export function DemoButton() {
       >
         {opening ? "Opening the demo…" : "Try the demo"}
       </button>
-      <p role="status" className="order-last min-h-5 basis-full text-sm text-[#a6a6a6]">
+      <p role="status" className={`order-last min-h-5 basis-full text-sm ${colours[colour].message}`}>
         {message}
       </p>
     </>
