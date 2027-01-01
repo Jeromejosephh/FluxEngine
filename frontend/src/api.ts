@@ -35,15 +35,41 @@ export const api = {
 };
 
 // Auth
-export async function login(email: string, password: string): Promise<{ access_token: string }> {
-  const form = new URLSearchParams({ username: email, password });
-  const res = await fetch(`${BASE_URL}/api/auth/login`, {
+function postLogin(email: string, password: string, signal?: AbortSignal): Promise<Response> {
+  return fetch(`${BASE_URL}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: form,
+    body: new URLSearchParams({ username: email, password }),
+    signal,
   });
+}
+
+export async function login(email: string, password: string): Promise<{ access_token: string }> {
+  const res = await postLogin(email, password);
   if (!res.ok) throw new Error("Invalid credentials");
   return res.json();
+}
+
+// The free server sleeps when nobody is using it, so start it before it's needed
+export function wakeServer(): void {
+  fetch(`${BASE_URL}/health`).catch(() => {});
+}
+
+// Keeps trying while the server wakes up. Its host answers with errors until then
+export async function loginWhenAwake(
+  email: string,
+  password: string,
+  giveUpAfterMs = 60_000
+): Promise<{ access_token: string }> {
+  const deadline = Date.now() + giveUpAfterMs;
+  while (Date.now() < deadline) {
+    const res = await postLogin(email, password, AbortSignal.timeout(deadline - Date.now())).catch(() => null);
+    if (res?.ok) return res.json();
+    // The server is up and said no, so trying again won't help
+    if (res && res.status < 500) throw new Error("Sign-in was refused");
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+  throw new Error("The server didn't wake up");
 }
 
 export async function register(email: string, password: string, full_name: string) {
